@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bogdanchik/server/database"
 	"bogdanchik/server/handlers"
+	"bogdanchik/server/middlewares"
 	"fmt"
 	"net/http"
 	"time"
@@ -9,8 +11,7 @@ import (
 
 func main() {
 
-	db := database_connect()
-	_ = db
+	database.Connect()
 
 	mux := http.NewServeMux()
 
@@ -18,12 +19,12 @@ func main() {
 
 	server := &http.Server{
 		Addr:         ":8080",
-		Handler:      mux,
+		Handler:      middlewares.CorsAccess(mux),
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
 	}
 
-	fmt.Printf("Сервер запущен на порту 8080")
+	fmt.Printf("\nСервер запущен на порту 8080\n")
 
 	server.ListenAndServe()
 
