@@ -24,7 +24,7 @@ func main() {
 		WriteTimeout: 10 * time.Second,
 	}
 
-	fmt.Printf("\nСервер запущен на порту 8080\n")
+	fmt.Printf("Сервер запущен на порту 8080\n")
 
 	server.ListenAndServe()
 

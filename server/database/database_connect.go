@@ -29,8 +29,6 @@ func Connect() {
 	databaseSourseName := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
 		pg_host, pg_port, pg_user, pg_password, pg_database)
 
-	fmt.Print(os.Getenv("PG_HOST"))
-
 	db, err := gorm.Open(postgres.Open(databaseSourseName), &gorm.Config{})
 	if err != nil {
 		log.Fatal("Ошибка подключения к бд: ", err)
